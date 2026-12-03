@@ -153,6 +153,15 @@ src/pages/portfolio/index.astro   →  列表頁
 src/pages/portfolio/[id].astro    →  詳情頁
 ```
 
+**找不到資料時（動態路由）**：就地顯示 404 頁並回 HTTP 404，**不要** `Astro.redirect('/404')`。
+轉址會先回 302、網址變成 /404、語系前綴也會掉，搜尋引擎會把不存在的網址當成正常頁面。
+
+```astro
+if (!item) return Astro.rewrite('/404')   // 英文頁用 '/en/404'，保留語系
+```
+
+完成後用 `curl -I` 確認不存在的網址回的是 `404`，不是 `302` 或 `200`。
+
 ### Step 4: 建立元件 (如需要)
 ```
 src/components/PortfolioCard.vue  →  使用 client:idle
