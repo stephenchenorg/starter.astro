@@ -175,6 +175,23 @@ src/layouts/partials/Header.astro  →  加入選單項目
 | `dayjs` | `src/utils/dayjs.ts` | 預設 zh-tw locale + relativeTime |
 | `log()` | `src/utils/log.ts` | 開發環境 console.log |
 
+## 公開表單（聯絡我們等）
+
+後端的公開表單 mutation 必填 `turnstile_token`，且依訪客 IP／Email 限流（超過回 `validation.throttle`，直接顯示給使用者）。
+
+- **前端元件**：`src/components/form/Turnstile.vue`（`client:idle` 或 `client:visible`）
+  ```vue
+  <Turnstile ref="turnstile" v-model:token="form.turnstile_token" />
+  <!-- 每次送出後（不論成功失敗）呼叫 turnstile.value.reset()：token 只能用一次 -->
+  ```
+- **Site key**：`.env` 的 `PUBLIC_TURNSTILE_SITE_KEY`（經 `siteConfig.turnstileSiteKey`），未設定時用 Cloudflare 測試金鑰
+- **Astro 代送（`src/pages/api/*`）**：要把 `turnstile_token` 原樣轉給後端，並**覆寫** `X-Forwarded-For` 為訪客真實 IP，否則後端只看到 Astro 主機 IP，所有訪客共用同一個限流額度
+  ```ts
+  headers: { 'X-Forwarded-For': context.request.headers.get('cf-connecting-ip') ?? context.clientAddress }
+  ```
+  後端 `.env` 的 `TRUSTED_PROXIES` 要填 Astro 主機 IP，才會採信這個標頭。
+- **語系標頭**：轉給後端的 `Content-Language` 只能是 `zh_TW` 或 `en`，不要把瀏覽器的 `Accept-Language` 原樣轉送
+
 ## 從 Upstream 同步更新
 
 ```bash
