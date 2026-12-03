@@ -198,7 +198,14 @@ src/layouts/partials/Header.astro  →  加入選單項目
   ```ts
   headers: { 'X-Forwarded-For': context.request.headers.get('cf-connecting-ip') ?? context.clientAddress }
   ```
-  後端 `.env` 的 `TRUSTED_PROXIES` 要填 Astro 主機 IP，才會採信這個標頭。
+  後端 `.env` 的 `TRUSTED_PROXIES` 要填 Astro 主機 IP，才會採信這個標頭並啟用依 IP 限流（未設定時後端只依 Email 限流）。
+- **代送錯誤對照**：後端錯誤在 `errors[0].data.validation`，代理轉成前端好判斷的格式
+  | 後端 | 代理回應 |
+  |------|----------|
+  | `throttle` | `429 { error: 'throttle', message }`（message 直接顯示） |
+  | `turnstile_token`（驗證失敗） | `422 { error: 'turnstile' }` |
+  | 請求沒帶 token（代理先擋） | `400 { error: 'turnstile' }` |
+  | 其他 | `{ error: 'failed' }` |
 - **語系標頭**：轉給後端的 `Content-Language` 只能是 `zh_TW` 或 `en`，不要把瀏覽器的 `Accept-Language` 原樣轉送
 
 ## 從 Upstream 同步更新
