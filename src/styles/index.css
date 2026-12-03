@@ -32,11 +32,20 @@
   padding-inline: 1.5rem;
 }
 
-/* 圖文編輯器樣式 */
+/*
+ * 圖文編輯器樣式（後台 HTML 不可控，手機上不能撐破版面）
+ * 注意：內容＋側欄的兩欄 grid 要寫 grid-cols-[minmax(0,1fr)_18rem]，不能用 1fr：
+ * 1fr 的最小寬度是內容寬，寬表格／長網址會把整欄撐出螢幕
+ */
 .prose-editor {
-  /* 表格樣式 */
+  /* 長網址、長英文字串也要能斷行 */
+  overflow-wrap: anywhere;
+
+  /* 表格樣式：寬表格在自己的區塊內橫向捲動，不撐開頁面 */
   table {
-    width: 100%;
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
     border-collapse: collapse;
     margin: 1.5rem 0;
   }
@@ -51,6 +60,7 @@
   th {
     background-color: var(--color-gray-100);
     font-weight: 600;
+    white-space: nowrap;
   }
 
   tr:nth-child(even) td {
@@ -63,6 +73,13 @@
     height: auto;
     border-radius: 0.5rem;
     margin: 1rem 0;
+  }
+
+  /* 嵌入影片：後台常帶固定 width/height 屬性，改成等比縮放 */
+  iframe, video {
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
 
   /* 段落 */
