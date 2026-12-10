@@ -17,4 +17,4 @@ HOOK_DIR="$ROOT/.git/hooks"
 
 cp "$HERE/hooks/pre-push" "$HOOK_DIR/pre-push"
 chmod +x "$HOOK_DIR/pre-push"
-echo "✅ git pre-push hook 已安裝（字型授權檢查）"
+echo "✅ git pre-push hook 已安裝（先 pull 才能 push＋字型授權檢查）"
