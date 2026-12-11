@@ -2,8 +2,9 @@
 #
 # pre-push（install-hooks.sh 會在 yarn／composer install 時複製到 .git/hooks）
 #
-# 1. 先 pull 才能 push（會擋）：要 push 的遠端分支（push dev 看遠端 dev、push main 看遠端 main）
-#    有本機沒有的 commit 時擋下，請先 git pull；也會擋 force push 蓋掉別人的 commit。
+# 1. 沒先 pull 不能 push：遠端有你本機沒有的 commit 就擋。
+#    看的是你要 push 的那個遠端分支（push dev 看遠端 dev、push main 看遠端 main），
+#    被擋就先 git pull；也會擋 force push 蓋掉別人的 commit。
 #    第一次 push 新分支、刪除遠端分支不檢查。緊急略過：git push --no-verify
 # 2. 字型授權檢查（為輔：只警告、不擋 push；CI 才會擋下）
 #

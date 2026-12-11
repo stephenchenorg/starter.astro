@@ -94,6 +94,16 @@ yarn lint
 yarn lint --fix
 ```
 
+## Git hook（push 前檢查）
+
+`yarn install` 時會自動把 `scripts/hooks/pre-push` 裝進 `.git/hooks`（`package.json` 的 `prepare`）。
+
+- 沒先 pull 不能 push：遠端有你本機沒有的 commit 就擋。
+  看的是你要 push 的那個遠端分支（push `dev` 看遠端 `dev`、push `main` 看遠端 `main`）；被擋就先 `git pull` 再 push。第一次 push 新分支、刪除遠端分支不檢查。
+- 字型授權檢查：發現疑似付費字型只警告、不擋 push（CI 才會擋）。
+
+沒生效時手動裝一次：`bash scripts/install-hooks.sh`。
+
 ## 部署
 
 Staging 環境編譯指令：
