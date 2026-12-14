@@ -24,7 +24,6 @@ export async function apiFetch<T = any, R extends ResponseType = 'json'>(
       // 但語系因為跟著後端走，所以記得其他語系也是如此
       options.headers.set('Content-Language', 'zh_TW')
       options.headers.set('Time-Zone', 'Asia/Taipei')
-      options.headers.set('Referer', 'https://dentalk.com.tw/')
 
       // if (userToken?.token) {
       //   options.headers.set('Authorization', `Bearer ${userToken.token}`)
