@@ -1,26 +1,8 @@
-import ycs77, { GLOB_ASTRO, GLOB_SRC, GLOB_VUE } from '@ycs77/eslint-config'
+// 規則在 cs-standards 套件（公司共用、唯一一份）；這裡只寫本專案不檢查的檔
+import { astro } from 'cs-standards/eslint'
 
-export default ycs77({
-  astro: true,
-  typescript: true,
-  vue: true,
+export default astro({
   ignores: [
     'src/layouts/scripts/*.astro',
   ],
 })
-  .append({
-    files: [GLOB_ASTRO, GLOB_SRC, GLOB_VUE],
-    rules: {
-      'no-alert': 'off',
-      'no-unused-vars': 'off',
-      'no-use-before-define': 'off',
-
-      'unused-imports/no-unused-vars': 'off',
-    },
-  })
-  .append({
-    files: [GLOB_ASTRO],
-    rules: {
-      'style/indent': 'off',
-    },
-  })
