@@ -96,9 +96,9 @@ yarn lint --fix
 
 ## Git hook（push 前檢查）
 
-格式規則（Pint／ESLint）與 git hook 都來自公司共用套件 **cs-standards**（唯一一份，專案內不放 `pint.json`、不放 `scripts/hooks/`）。`yarn install`（`package.json` 的 `postinstall`）時會自動把 hook 裝進 `.git/hooks`。
+前端規則（oxlint 抓寫錯的程式＋ESLint airbnb 風格）與 git hook 都來自公司共用套件 **cs-standards**（唯一一份，專案內只有 `eslint.config.ts` 寫不檢查的檔、不放 `scripts/hooks/`）。`yarn install`（`package.json` 的 `postinstall`）時會自動把 hook 裝進 `.git/hooks`。
 
-* **commit 時：** 只把這次改到的檔自動排版（Pint／eslint --fix）並加回 commit。
+* **commit 時：** 只把這次改到的檔自動修正（oxlint --fix／eslint --fix）並加回 commit。
 * **push 時先查規範版本：** cs-standards 不是最新就自動升級、自動建立 1～2 個 commit，請再 `git push` 一次。
 * **沒先 pull 不能 push：遠端有你本機沒有的 commit 就擋。** 看的是你要 push 的那個遠端分支（push `dev` 看遠端 `dev`、push `main` 看遠端 `main`）；被擋就先 `git pull` 再 push。第一次 push 新分支、刪除遠端分支不檢查。
 * **字型授權檢查：** 發現疑似付費字型只警告、不擋 push（CI 才會擋）。
