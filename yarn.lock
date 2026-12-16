@@ -4309,9 +4309,9 @@ crypto-js@^4.2.0:
   resolved "https://registry.yarnpkg.com/crypto-js/-/crypto-js-4.2.0.tgz#4d931639ecdfd12ff80e8186dba6af2c2e856631"
   integrity sha512-KALDyEYgpY+Rlob/iriUtjV6d5Eq+Y191A5g4UqLAi8CyGP9N1+FdVbkc1SxKc2r4YAYqG8JzO2KGL+AizD70Q==
 
-"cs-standards@git+ssh://git@github.com/stephenchenorg/cs-standards.git#v1.0.1":
-  version "1.0.1"
-  resolved "git+ssh://git@github.com/stephenchenorg/cs-standards.git#5b8b8d62f30ae0075c6b22da944430ebfee816eb"
+"cs-standards@git+ssh://git@github.com/stephenchenorg/cs-standards.git#v1.0.2":
+  version "1.0.2"
+  resolved "git+ssh://git@github.com/stephenchenorg/cs-standards.git#9cbb86e58ba593f249ff247cb28e0a265182b975"
   dependencies:
     "@ycs77/eslint-config" "6.2.1"
 
