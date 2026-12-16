@@ -1,0 +1,6 @@
+{
+  "path": ["src"],
+  "minTokens": 50,
+  "ignore": ["**/*.d.ts"],
+  "gitignore": true
+}
