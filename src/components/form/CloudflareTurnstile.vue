@@ -13,7 +13,7 @@ const props = withDefaults(defineProps<{
   theme: 'auto',
 });
 
-// 用法：<Turnstile ref="turnstile" v-model:token="form.turnstile_token" />，送出後呼叫 turnstile.reset()
+// 用法：<CloudflareTurnstile ref="turnstile" v-model:token="form.turnstile_token" />，送出後呼叫 turnstile.reset()
 const token = defineModel<string>('token', { default: '' });
 
 const container = ref<HTMLElement>();
@@ -27,10 +27,16 @@ onMounted(async () => {
   widgetId = turnstile.render(container.value!, {
     sitekey: siteConfig.turnstileSiteKey,
     theme: props.theme,
-    callback: (value: string) => token.value = value,
+    callback: (value: string) => {
+      token.value = value;
+    },
     // token 過期或驗證失敗時清空，避免送出已失效的 token
-    'expired-callback': () => token.value = '',
-    'error-callback': () => token.value = '',
+    'expired-callback': () => {
+      token.value = '';
+    },
+    'error-callback': () => {
+      token.value = '';
+    },
   });
 });
 

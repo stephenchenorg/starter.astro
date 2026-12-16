@@ -83,7 +83,7 @@ This frontend communicates with a Laravel backend via **GraphQL API**.
 在 `src/api/{模組}.ts` 中封裝 GraphQL query/mutation：
 
 ```typescript
-import { apiFetch } from '@/api'
+import apiFetch from '@/api'
 
 export async function fetchXxxs(page = 1) {
   const query = `
@@ -188,9 +188,9 @@ src/layouts/partials/Header.astro  →  加入選單項目
 
 後端的公開表單 mutation 必填 `turnstile_token`，且依訪客 IP／Email 限流（超過回 `validation.throttle`，直接顯示給使用者）。
 
-- **前端元件**：`src/components/form/Turnstile.vue`（`client:idle` 或 `client:visible`）
+- **前端元件**：`src/components/form/CloudflareTurnstile.vue`（`client:idle` 或 `client:visible`）
   ```vue
-  <Turnstile ref="turnstile" v-model:token="form.turnstile_token" />
+  <CloudflareTurnstile ref="turnstile" v-model:token="form.turnstile_token" />
   <!-- 每次送出後（不論成功失敗）呼叫 turnstile.value.reset()：token 只能用一次 -->
   ```
 - **Site key**：`.env` 的 `PUBLIC_TURNSTILE_SITE_KEY`（經 `siteConfig.turnstileSiteKey`），未設定時用 Cloudflare 測試金鑰
