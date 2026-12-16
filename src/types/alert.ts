@@ -1,6 +1,6 @@
-export type AlertVariant = 'info' | 'success' | 'error'
+export type AlertVariant = 'info' | 'success' | 'error';
 
 export interface AlertMessage {
-  type: AlertVariant
-  text: string
+  type: AlertVariant;
+  text: string;
 }

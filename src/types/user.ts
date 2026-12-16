@@ -1,15 +1,15 @@
 // This is based schema, welcome to change it
 export interface User {
-  id: number
+  id: number;
 }
 
 export interface SessionUser {
-  id: number
+  id: number;
 }
 
 export interface UserToken {
-  token: string
-  token_type: string
-  expired_at: string
-  refresh_expired_at: string
+  token: string;
+  token_type: string;
+  expired_at: string;
+  refresh_expired_at: string;
 }

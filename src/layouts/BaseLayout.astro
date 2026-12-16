@@ -1,14 +1,14 @@
 ---
-import type { PageMeta } from '@stephenchenorg/astro/page'
-import { createCompanySetting } from '@stephenchenorg/astro/company-setting'
-import siteConfig from '@/site.config'
-import { getHreflangLinks } from '@/utils/hreflang'
-import ClarityScript from './scripts/ClarityScript.astro'
-import FBPixelScript from './scripts/FBPixelScript.astro'
-import GAScript from './scripts/GAScript.astro'
-import GTMScript from './scripts/GTMScript.astro'
-import LINETagScript from './scripts/LINETagScript.astro'
-import '@/styles/index.css'
+import type { PageMeta } from '@stephenchenorg/astro/page';
+import { createCompanySetting } from '@stephenchenorg/astro/company-setting';
+import siteConfig from '@/site.config';
+import { getHreflangLinks } from '@/utils/hreflang';
+import ClarityScript from './scripts/ClarityScript.astro';
+import FBPixelScript from './scripts/FBPixelScript.astro';
+import GAScript from './scripts/GAScript.astro';
+import GTMScript from './scripts/GTMScript.astro';
+import LINETagScript from './scripts/LINETagScript.astro';
+import '@/styles/index.css';
 
 interface Props {
   // metadata
@@ -21,21 +21,21 @@ interface Props {
 const {
   meta,
   bodyClass,
-} = Astro.props
+} = Astro.props;
 
 const companySetting = createCompanySetting({
   name: siteConfig.name,
   description: siteConfig.description,
   logo: 'https//example.com/logo.png',
-})
+});
 
 // const pathname = Astro.url.pathname
 
-const ga4TrackingId = siteConfig.ga4TrackingId
-const gtmId = siteConfig.gtmId
-const lineTagId = siteConfig.lineTagId
-const clarityId = siteConfig.clarityId
-const fbPixelId = siteConfig.fbPixelId
+const { ga4TrackingId } = siteConfig;
+const { gtmId } = siteConfig;
+const { lineTagId } = siteConfig;
+const { clarityId } = siteConfig;
+const { fbPixelId } = siteConfig;
 
 /**
  * 環境判斷：只有 production 才輸出 SEO/OG/Analytics
@@ -45,9 +45,9 @@ const fbPixelId = siteConfig.fbPixelId
  * - `yarn build --mode staging` 時 DEV 為 false，但 MODE 為 'staging'
  * - 這樣可以確保 staging 環境也不會被爬蟲索引
  */
-const isProduction = import.meta.env.MODE === 'production'
+const isProduction = import.meta.env.MODE === 'production';
 
-const hreflangLinks = getHreflangLinks(Astro.url.pathname, Astro.site!)
+const hreflangLinks = getHreflangLinks(Astro.url.pathname, Astro.site!);
 ---
 
 <!doctype html>
@@ -74,7 +74,7 @@ const hreflangLinks = getHreflangLinks(Astro.url.pathname, Astro.site!)
     {isProduction && (
       <>
         <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
-        {hreflangLinks.map(link => <link rel="alternate" hreflang={link.hreflang} href={link.href} />)}
+        {hreflangLinks.map((link) => <link rel="alternate" hreflang={link.hreflang} href={link.href} />)}
         {meta.seo_description && <meta name="description" content={meta.seo_description} />}
         {meta.seo_keyword && <meta name="keywords" content={meta.seo_keyword} />}
         {meta.og_title && <meta property="og:title" content={`${meta.og_title} - ${companySetting.name}`} />}

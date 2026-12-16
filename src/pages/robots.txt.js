@@ -3,8 +3,8 @@
  * 使用 MODE 而非 DEV（DEV 只在 yarn dev 有效）
  */
 export async function GET() {
-  const isProduction = import.meta.env.MODE === 'production'
-  const siteUrl = import.meta.env.SITE
+  const isProduction = import.meta.env.MODE === 'production';
+  const siteUrl = import.meta.env.SITE;
 
   const robotsTxt = !isProduction
     // Non-production environment robots.txt (dev, staging, etc.)
@@ -58,12 +58,12 @@ Sitemap: ${siteUrl}/sitemap-index.xml
 
 # Additional metadata
 # Host: ${siteUrl.replace('https://', '')}
-`
+`;
 
   return new Response(robotsTxt, {
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',
       'Cache-Control': 'public, max-age=86400', // Cache for 24 hours
     },
-  })
+  });
 }

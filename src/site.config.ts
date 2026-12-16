@@ -13,4 +13,4 @@ export default {
   lineTagId: import.meta.env.LINE_TAG_ID,
   clarityId: import.meta.env.CLARITY_ID,
   fbPixelId: import.meta.env.FB_PIXEL_ID,
-}
+};

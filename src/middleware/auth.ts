@@ -1,16 +1,16 @@
-import { defineMiddleware } from 'astro/middleware'
-import picomatch from 'picomatch'
-import { getSession } from '@/sessions'
+import { defineMiddleware } from 'astro/middleware';
+import picomatch from 'picomatch';
+import { getSession } from '@/sessions';
 
 // auth only: 只能由已登錄用戶訪問的路徑
 const AUTH_URLS = [
   '/dashboard',
   '/settings/**',
-]
+];
 
 export const auth = defineMiddleware(async ({ url, redirect, cookies }, next) => {
-  const session = getSession(cookies)
-  const isLoggedIn = !!session.userToken?.token
+  const session = getSession(cookies);
+  const isLoggedIn = !!session.userToken?.token;
 
   if (picomatch.isMatch(url.pathname, AUTH_URLS) && !isLoggedIn) {
     if (url.pathname.startsWith('/api/')) {
@@ -19,11 +19,11 @@ export const auth = defineMiddleware(async ({ url, redirect, cookies }, next) =>
         headers: {
           'Content-Type': 'application/json',
         },
-      })
+      });
     }
 
-    return redirect(`/auth/login?redirect_to=${encodeURIComponent(url.pathname)}`)
+    return redirect(`/auth/login?redirect_to=${encodeURIComponent(url.pathname)}`);
   }
 
-  return next()
-})
+  return next();
+});

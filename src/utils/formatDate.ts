@@ -1,5 +1,5 @@
-import dayjs from './dayjs'
+import dayjs from './dayjs';
 
 export function formatDate(date: dayjs.ConfigType) {
-  return dayjs(date).format('YYYY/MM/DD')
+  return dayjs(date).format('YYYY/MM/DD');
 }
