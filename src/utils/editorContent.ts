@@ -5,7 +5,7 @@ import siteConfig from '@/site.config';
  * - 將 data-id 屬性轉換為完整的圖片 URL
  * - 圖片路徑格式: data-id="editor_content/xxx.png" -> src="${apiBaseUrl}/storage/editor_content/xxx.png"
  */
-export function processEditorContent(html: string | null | undefined): string {
+export default function processEditorContent(html: string | null | undefined): string {
   if (!html) return '';
 
   const storageBaseUrl = `${siteConfig.apiBaseUrl}/storage`;

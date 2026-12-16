@@ -8,7 +8,7 @@ const AUTH_URLS = [
   '/settings/**',
 ];
 
-export const auth = defineMiddleware(async ({ url, redirect, cookies }, next) => {
+const auth = defineMiddleware(async ({ url, redirect, cookies }, next) => {
   const session = getSession(cookies);
   const isLoggedIn = !!session.userToken?.token;
 
@@ -27,3 +27,5 @@ export const auth = defineMiddleware(async ({ url, redirect, cookies }, next) =>
 
   return next();
 });
+
+export default auth;

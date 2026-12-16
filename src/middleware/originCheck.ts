@@ -1,5 +1,5 @@
 /**
- * @reference https://github.com/withastro/astro/blob/d2d04b02773f82103db75076fcdd1f089503770a/packages/astro/src/core/app/middlewares.ts
+ * @reference withastro/astro packages/astro/src/core/app/middlewares.ts（commit d2d04b0）
  */
 
 import { defineMiddleware } from 'astro/middleware';
@@ -27,10 +27,15 @@ const EXCLUDE_PATHS = [
   '/checkout/done',
 ];
 
+function hasFormLikeHeader(contentType: string | null): boolean {
+  if (!contentType) return false;
+  return FORM_CONTENT_TYPES.some((type) => contentType.toLowerCase().includes(type));
+}
+
 /**
  * Returns a middleware function in charge to check the `origin` header.
  */
-export const originCheck = defineMiddleware((context, next) => {
+const originCheck = defineMiddleware((context, next) => {
   const { request, url, isPrerendered } = context;
   // Prerendered pages should be excluded
   if (isPrerendered) {
@@ -67,13 +72,4 @@ export const originCheck = defineMiddleware((context, next) => {
   return next();
 });
 
-function hasFormLikeHeader(contentType: string | null): boolean {
-  if (contentType) {
-    for (const FORM_CONTENT_TYPE of FORM_CONTENT_TYPES) {
-      if (contentType.toLowerCase().includes(FORM_CONTENT_TYPE)) {
-        return true;
-      }
-    }
-  }
-  return false;
-}
+export default originCheck;

@@ -1,8 +1,9 @@
 ---
-import { cn } from '@/utils/className';
+import type { HTMLAttributes } from 'astro/types';
+import cn from '@/utils/className';
 
 interface Props {
-  class?: astroHTML.JSX.HTMLAttributes['class']
+  class?: HTMLAttributes<'div'>['class']
 }
 ---
 
