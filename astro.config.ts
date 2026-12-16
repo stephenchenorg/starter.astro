@@ -13,7 +13,9 @@ import { loadEnv } from 'vite';
 // @see https://vite.dev/config/#using-environment-variables-in-config
 function resolveMode() {
   const modeFlagIndex = process.argv.indexOf('--mode');
-  if (modeFlagIndex !== -1 && process.argv[modeFlagIndex + 1]) return process.argv[modeFlagIndex + 1];
+  if (modeFlagIndex !== -1 && process.argv[modeFlagIndex + 1]) {
+    return process.argv[modeFlagIndex + 1];
+  }
 
   return process.argv.includes('dev') ? 'development' : 'production';
 }
