@@ -21,7 +21,7 @@ const cookieSetOptions: AstroCookieSetOptions = {
   httpOnly: true,
   secure: import.meta.env.PROD,
   path: '/',
-  maxAge: 120 * 60, // 2 hours
+  maxAge: 120 * 60, // 2 小時；改這裡要同步改後端 .env 的 JWT_TTL（分鐘）
   sameSite: 'lax',
 };
 
