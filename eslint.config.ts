@@ -8,5 +8,7 @@ export default astro({
     'src/layouts/scripts/*.astro',
     // 自 astro-cookie-session 內化的第三方程式碼，保持與上游一致不套公司風格（env-guard C1 建置時仍會檢查）
     'src/lib/cookie-session/**',
+    // 上面內化版與舊套件的 cookie 相容測試（照抄 sye，crypto-js 有裝時才跑的那段會 import 它）
+    'tests/cookie-session/**',
   ],
 });
