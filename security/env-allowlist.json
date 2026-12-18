@@ -1,0 +1,17 @@
+{
+  "說明": "機密不可進 build 產物的豁免名單（C1 原始碼、C2 產物）。每筆必填 name、reason、date（YYYY-MM-DD）；少一項檢查就失敗。exempt：C1＝允許 import.meta.env.<name>（動態存取永不豁免）、C2＝產物掃描略過這個變數。",
+  "entries": [
+    {
+      "name": "SITE_URL",
+      "exempt": ["C2"],
+      "reason": "本站對外網址，astro.config.ts 的 site 本來就會寫進 sitemap、canonical 與伺服器設定；公開值，非機密",
+      "date": "2026-12-19"
+    },
+    {
+      "name": "APP_ENV",
+      "exempt": ["C2"],
+      "reason": "值是 production／local 這類通用字，框架程式碼本來就含這些字，掃描必定誤判；非機密，且 C4 建置標記要記下它",
+      "date": "2026-12-19"
+    }
+  ]
+}

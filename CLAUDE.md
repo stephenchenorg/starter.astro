@@ -7,6 +7,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ### Setup and Installation
 - **Install dependencies**: `yarn` (requires Node.js 22.x and Yarn 1.22.22)
 - **Environment setup**: Copy `.env.example` to `.env` and set `SECRET_KEY_BASE` using `openssl rand -hex 64`
+- **機密不可進 dist（cs-standards astro-env-guard，`astro.config.ts` 的 `envGuard()`）**：`import.meta.env` 只准讀 `PUBLIC_` 開頭與 Astro 內建欄位（C1）；機密在 `env.schema` 宣告 `access: 'secret'`、用 `import { X } from 'astro:env/server'` 讀（被 Vue island import 的檔案要包在 `import.meta.env.SSR` 分支裡動態 import，見 `src/api/index.ts`）。建置前要有 `.env`、建完用真值掃 dist（C2／C4）；`APP_ENV` 不是 `local` 時缺 `SECRET_KEY_BASE` 或用開發金鑰就拒絕啟動（C3）。例外只能寫進 `security/env-allowlist.json`
+- **Cookie session**：`src/lib/cookie-session` 是 astro-cookie-session 1.3.0 內化版（npm 版的動態 `import.meta.env[...]` 會把整包環境變數打包進 dist），相容測試 `yarn test`
 
 ### Development Server
 - **Development**: `yarn dev` or `npm run dev`

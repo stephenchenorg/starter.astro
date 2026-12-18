@@ -1,0 +1,63 @@
+{
+  "generatedWith": "astro-cookie-session@1.3.0 (CookieStorage.save) + crypto-js@4.2.0 (CryptoJS.AES.encrypt(str, passphrase).toString())",
+  "secret": "fixture-secret-key-base-0123456789abcdef-昇洋",
+  "cookieName": "astro.session",
+  "cookies": [
+    {
+      "data": {
+        "maintenanceUnlocked": true
+      },
+      "jwt": "eyJhbGciOiJIUzI1NiJ9.VTJGc2RHVmtYMThvOXBwTjdaUEp4YlJQMUtmVVRRODEzbEdVNml2K1JoMkh3dGdocnM4cnJlbFVlbTU5SmNwZw.tW_7B2a0HAy6Jk6CM0V_274XKWXe1QAeSvGh08KJKJU"
+    },
+    {
+      "data": {
+        "user": {
+          "id": 7,
+          "name": "王小明",
+          "email": "test@example.com"
+        },
+        "userToken": {
+          "token": "eyJ.fixture.token",
+          "expires_in": 3600
+        },
+        "maintenanceUnlocked": true,
+        "flash.errors": {
+          "email": [
+            "請輸入 Email"
+          ]
+        },
+        "flash.old": {
+          "email": "a@b.c",
+          "note": "emoji 😀 ünïcödé"
+        }
+      },
+      "jwt": "eyJhbGciOiJIUzI1NiJ9.VTJGc2RHVmtYMStxc1BvQytabVhWbFNJSDhNQ0FIU0IrbjQwK3pzMVJ1d0kwVWlvTkNBR1kxSCt0SUl2aDF1Wnd2bHdDZCt0WHE2Z2xUeVNRUTlZbVlVSk1DSXNBUTF5eVVKV3VpSmlZQnRUeFhrTkpzUDNoRFpueEd1TnBxNnBJOHNxeFZRekU2WTZEK1hHNWVpZnBGcVlEM0dKSWJURDBCWEg4cEtYZXlSUjg3SHZLbjlDalcweFZSMS8yczlzLzFXVWpuUEhZVEVpUC9RbW8xOGdweGRweTlrQytlSWo4cHVVVXRXSHFGVFZFZVpQYWxLalJyY05RR3UyZU9CY2VjTXdvbzIxMXowL0RtQlhXdWkzWExiVHl4OFJkU3hRUnRHbVJoSVk3bUcxSFE2NExRdEpzdzh1TldSMTNkck1PaUlCbWoyL2FtUkhCVk0rZU13ZXVrWHJES0hTMm9DbnFaVzlQeUQ2UU1MdzhCYmIyOTBhbkJvSk5HNklnNG0x.V-OgAV7-tXQls5WcKRqh9xfFjlm1yGpaUtYPHM-z_p8"
+    }
+  ],
+  "aes": [
+    {
+      "plaintext": "",
+      "ciphertext": "U2FsdGVkX1+OIgIHR/KIMixnVRAfFGg9NAGRwt5jwEY="
+    },
+    {
+      "plaintext": "a",
+      "ciphertext": "U2FsdGVkX19q+BO+EUY+f3uBtmfmDTUaRlble1PrXrc="
+    },
+    {
+      "plaintext": "0123456789abcdef",
+      "ciphertext": "U2FsdGVkX1/2AlfkjRqO/cmMN5EoVxubrSoxPE0Vr3AEwoSTWWhSt2CEjNiQ+E+k"
+    },
+    {
+      "plaintext": "0123456789abcdef0",
+      "ciphertext": "U2FsdGVkX1/K8SY46Pp4QjxtFjUm/X483AoHdNBO20bfY8EZ9ZftsdBLaPPyQcVz"
+    },
+    {
+      "plaintext": "{\"user\":{\"id\":7,\"name\":\"王小明\",\"email\":\"test@example.com\"},\"userToken\":{\"token\":\"eyJ.fixture.token\",\"expires_in\":3600},\"maintenanceUnlocked\":true,\"flash.errors\":{\"email\":[\"請輸入 Email\"]},\"flash.old\":{\"email\":\"a@b.c\",\"note\":\"emoji 😀 ünïcödé\"}}",
+      "ciphertext": "U2FsdGVkX1+8fMgETeb54YCFKZLJu1fC8KX0NVaHaAq97v/G5riRGntR1YqR6BaLLu4wUnP4nxoRKlhEvhNuc+ZjLiPnYAAo3+f++lkeKARFrveFaLwppOhYyLBzT9JrWLXsh72aoevrsghnOsHddNfSS8jQL0SF8aJzBTiFXg+RxuDjNHVM5tWq4dfYXo65v/fKoNTiDNo6aACxb1DkFHZxWNc48xdCihLbKu21Fh4piz4vPw6oUnTPhBi+ShAGnJNyPgdMO2LYCuNtj81RrK/JZ/nXyB9/e7YoMXClPhmIA/9JYOhId/zqHurHeHg5OjONiCI0dRcokvXXv2/3UiYHKxkHfaRE/yVaVRCLMe6gbQrw0XvzFtZu+h7jDOte"
+    },
+    {
+      "plaintext": "中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 中文 ",
+      "ciphertext": "U2FsdGVkX1+U9D81k7RVpjEDVKl3kUdhR4WfvY7Sl3qCHiwqVV+u/yiH20BoitpNh356exutkf4+4fNDoChC1idcrjiOpbeIEJQEDR9TtqtuPhvG1jtYX2Ayls+YUylkIWR9mHyaHSvdGbBPq6eRtXgpRgG6uxcY6fmy3H5swyY15UyeYKTt08k6NA08UPJPyMHwQjjmleDQ7jXVO2Syy/eru2Ke/fjXQx3K1QTQ6TkxAF+1QNPwl77tQcGQhNiJWIFrqBmwZnD+Sxh4+enukC/TUVHrWcoQgv8/YbG8dz9qcT+y1vAP4QNFusiOSqf+tpLPNtMMFbRYsFYLOgciiCnAY0+rya125XLZOKp690lb0nt64o74X9BbgabziQegQfjRE4SWnI1QMvpA1wngeG1vJ5ghweeKfoS837wP9bHcvZUf/1ro6dZRFdV4W+o9AkeZ6Nnxnz/ienPwiJdVUxfQewY/n1lDCT0aETFab3g="
+    }
+  ]
+}

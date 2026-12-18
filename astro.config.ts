@@ -2,7 +2,8 @@ import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
 import vue from '@astrojs/vue';
 import tailwindcss from '@tailwindcss/vite';
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
+import envGuard from 'cs-standards/astro-env-guard';
 import icons from 'unplugin-icons/vite';
 import { loadEnv } from 'vite';
 
@@ -31,7 +32,20 @@ export default defineConfig({
     format: 'file',
   },
   adapter: node({ mode: 'standalone' }),
+  // 機密一律經由 astro:env 讀（env-guard C1 禁止 import.meta.env 讀非 PUBLIC_ 變數）：
+  // access: 'secret' 執行時才讀 process.env，不會寫進 dist
+  env: {
+    schema: {
+      // 內網 API 網域（選填）：SSR 呼叫後端用，留空 fallback 回 PUBLIC_API_BASE_URL，見 src/api/index.ts
+      API_BASE_URL: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // Cookie Session 加密金鑰（src/lib/cookie-session/secret.ts）；正式環境缺少或用到開發金鑰時拒絕啟動（env-guard C3）
+      SECRET_KEY_BASE: envField.string({ context: 'server', access: 'secret', optional: true }),
+    },
+  },
   integrations: [
+    // 機密不可進產物：建置時 C1 原始碼／C2 產物／C4 .env 檢查，啟動時 C3 金鑰／C4 產物來源檢查
+    // 見 node_modules/cs-standards/astro-env-guard/
+    envGuard(),
     vue(),
     sitemap({
       filter: (page: string) => page !== `${site}/400`

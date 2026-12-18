@@ -4,10 +4,12 @@ import siteConfig from '@/site.config';
 
 // 內外網分流，詳見 README「API 網域設定」章節
 // SSR（伺服器對伺服器）呼叫優先走內網 API_BASE_URL，加速並避開公開網路；未設定時 fallback 回 siteConfig.apiBaseUrl
-// 瀏覽器端固定走 siteConfig.apiBaseUrl（公開網域）——SSR 判斷是建置時就定案的靜態分支，內網位址不會出現在瀏覽器端 bundle 裡
-const baseURL = import.meta.env.SSR
-  ? (import.meta.env.API_BASE_URL?.replace(/\/$/, '') || siteConfig.apiBaseUrl)
-  : siteConfig.apiBaseUrl;
+// 瀏覽器端固定走 siteConfig.apiBaseUrl（公開網域）。這支檔案 Vue island 也會 import，astro:env/server 不能進瀏覽器端 bundle，
+// 所以包在 import.meta.env.SSR 靜態分支裡動態 import（瀏覽器端建置時整段移除）；值在執行時讀 process.env，不會寫進 dist
+const serverApiBaseUrl = import.meta.env.SSR
+  ? (await import('astro:env/server')).API_BASE_URL?.replace(/\/$/, '')
+  : undefined;
+const baseURL = serverApiBaseUrl || siteConfig.apiBaseUrl;
 
 async function apiFetch<T = any, R extends ResponseType = 'json'>(
   url: string,
