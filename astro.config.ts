@@ -1,4 +1,3 @@
-import netlify from '@astrojs/netlify';
 import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
 import vue from '@astrojs/vue';
@@ -23,7 +22,6 @@ function resolveMode() {
 const fileEnv = loadEnv(resolveMode(), process.cwd(), '');
 const site = process.env.SITE_URL || fileEnv.SITE_URL;
 const { hostname, protocol, port } = new URL(site);
-const isNetlify = (process.env.is_netlify || fileEnv.is_netlify) === 'true';
 
 export default defineConfig({
   site,
@@ -32,9 +30,7 @@ export default defineConfig({
   build: {
     format: 'file',
   },
-  adapter: isNetlify
-    ? netlify({ devFeatures: false })
-    : node({ mode: 'standalone' }),
+  adapter: node({ mode: 'standalone' }),
   integrations: [
     vue(),
     sitemap({

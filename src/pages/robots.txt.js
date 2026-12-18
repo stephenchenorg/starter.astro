@@ -25,7 +25,6 @@ Allow: /
 Disallow: /api/
 Disallow: /_astro/
 Disallow: /admin/
-Disallow: /.netlify/
 Disallow: /preview/
 
 # Block specific files
