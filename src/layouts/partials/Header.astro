@@ -7,8 +7,8 @@ interface Props {
 }
 ---
 
-<header class={cn('bg-white border-b border-gray-200', Astro.props.class)}>
+<header class={cn('bg-background border-b border-border', Astro.props.class)}>
   <nav class="container flex items-center justify-between p-4">
-    <a href="/">Header</a>
+    <a href="/" class="inline-flex min-h-11 items-center">Header</a>
   </nav>
 </header>

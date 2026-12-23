@@ -2,4 +2,9 @@
   button {
     @apply cursor-pointer;
   }
+
+  /* Tailwind 預設 placeholder 是半透明文字色，對比不到 4.5:1 */
+  ::placeholder {
+    color: var(--color-placeholder);
+  }
 }

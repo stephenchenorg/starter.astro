@@ -16,6 +16,24 @@
   --color-primary-900: var(--color-fuchsia-900);
   --color-primary-950: var(--color-fuchsia-950);
 
+  /*
+   * 語意色（cs-standards 設計標準，值同 DESIGN.md）：元件只寫 bg-primary、text-muted-foreground、border-input 這類 class，不寫色碼
+   * 換品牌色只改上面的 primary 色階；primary 對 on-primary 要 ≥ 4.5:1，改完跑 npx @google/design.md lint DESIGN.md
+   */
+  --color-primary: var(--color-primary-600);
+  --color-on-primary: #ffffff;
+  --color-background: #ffffff;
+  --color-surface: #ffffff;
+  --color-foreground: #1f2937;
+  --color-muted-foreground: #4b5563;
+  --color-placeholder: #6b7280;
+  --color-border: #ebebeb;
+  --color-input: #8f949b;
+  --color-secondary: #f3f4f6;
+  --color-on-secondary: #1f2937;
+  --color-destructive: #dc2626;
+  --color-on-destructive: #ffffff;
+
   /* Semantic colors */
   --color-success: var(--color-green-500);
   --color-warning: var(--color-yellow-500);
