@@ -26,3 +26,17 @@ pnpm-debug.log*
 
 # claude files
 .claude/settings.local.json
+
+# Local Codex and Superpowers files
+AGENTS.md
+AGENTS.override.md
+AGENTS.local.md
+CODEX.md
+CODEX.local.md
+.codex
+.codex-*
+.codex.*
+.agents
+.worktreeinclude
+.superpowers
+**/docs/superpowers/
