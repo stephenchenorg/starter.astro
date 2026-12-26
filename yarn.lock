@@ -3022,9 +3022,9 @@ crossws@^0.3.5:
   dependencies:
     uncrypto "^0.1.3"
 
-"cs-standards@git+ssh://git@github.com/stephenchenorg/cs-standards.git#v2.5.7":
-  version "2.5.7"
-  resolved "git+ssh://git@github.com/stephenchenorg/cs-standards.git#97fcfb6976f5d1d031905c3b186c75ede8022a5a"
+"cs-standards@git+ssh://git@github.com/stephenchenorg/cs-standards.git#v2.6.0":
+  version "2.6.0"
+  resolved "git+ssh://git@github.com/stephenchenorg/cs-standards.git#c12f33e57d93943321cfe7fe74608cb00d5d0607"
   dependencies:
     "@eslint/js" "^9.39.0"
     astro-eslint-parser "^1.3.0"
