@@ -1,0 +1,82 @@
+#!/usr/bin/env bash
+#
+# cs-standards pre-commit：只處理這次 staged 的檔，修好後自動加回 commit
+#   .php（不含 .blade.php）     → Pint（規則用套件內的 pint.json）
+#   .js／.ts／.vue／.astro 等   → oxlint --fix，再 eslint --fix
+#   .htaccess                    → 刪掉（主機全是 nginx，這個檔沒有作用）；這次 commit 只有它的話就擋下來說明
+#   Laravel 後台必備的東西沒有就補、舊 starter 的問題寫法直接改掉（bin/ensure-laravel.php），一起進這次 commit
+#   （上面兩項在 bin/ensure.sh，pre-push 也會跑）
+#   導入時記下的舊錯誤（eslint-suppressions.json／oxlint-suppressions.json）修掉了 → 自動從基準扣掉並加進 commit
+# - 檔案同時有「已 staged」和「還沒 staged」的改動 → 不碰，只提醒（避免把你沒要 commit 的東西加進去）
+# - 工具沒裝只提醒、不擋；修不掉的 lint 錯誤 commit 照過，push 時才擋
+# - CS_STANDARDS_UPGRADING=1（pre-push 自動升級時）跳過
+
+[ -n "${CS_STANDARDS_UPGRADING:-}" ] && exit 0
+ROOT="$(git rev-parse --show-toplevel)" || exit 0
+cd "$ROOT" || exit 0
+g() { git --literal-pathspecs "$@"; }   # 檔名可能有 [slug] 這種字元，不當萬用字元
+
+# 自動補（bin/ensure.sh，跟 pre-push 共用）：補或刪的檔一起進這次 commit，並記下來給 post-commit 對齊 index
+__list="$(git rev-parse --git-path cs-ensured)"
+rm -f "$__list"
+__gone=()
+for __d in vendor/stephenchenorg/cs-standards node_modules/cs-standards; do
+  [ -f "$__d/bin/ensure.sh" ] || continue
+  while IFS= read -r f; do
+    g add -- "$f" && printf '%s\n' "$f" >> "$__list"
+    case "$f" in .htaccess|*/.htaccess) __gone+=("$f") ;; esac
+  done < <(bash "$__d/bin/ensure.sh")
+  break
+done
+# 只加了 .htaccess 的 commit，刪掉後什麼都不剩：git 會照樣建一個空的 commit，這裡先擋下
+if [ ${#__gone[@]} -gt 0 ] && git diff --cached --quiet; then
+  rm -f "$__list"
+  echo "⛔ 這次 commit 只有 .htaccess，已刪掉，沒有東西可以 commit。git status 還看到它的話，執行：git reset -q -- ${__gone[*]}"
+  exit 1
+fi
+
+php=() js=() partial=()
+while IFS= read -r -d '' f; do
+  case "$f" in
+    *.blade.php) continue ;;
+    *.php) kind=php ;;
+    *.js|*.mjs|*.cjs|*.ts|*.mts|*.cts|*.jsx|*.tsx|*.vue|*.astro) kind=js ;;
+    *) continue ;;
+  esac
+  if ! g diff --quiet -- "$f"; then partial+=("$f"); continue; fi
+  if [ "$kind" = php ]; then php+=("$f"); else js+=("$f"); fi
+done < <(git diff --cached --name-only -z --diff-filter=ACMR)
+
+if [ ${#partial[@]} -gt 0 ]; then
+  echo "⚠️  這些檔還有沒 staged 的改動，這次沒自動排版（push 前會檢查）："
+  printf '   %s\n' "${partial[@]}"
+fi
+
+if [ ${#php[@]} -gt 0 ]; then
+  PINT_CFG=vendor/stephenchenorg/cs-standards/pint.json
+  if [ -x vendor/bin/pint ] && [ -f "$PINT_CFG" ]; then
+    vendor/bin/pint -q --config "$PINT_CFG" -- "${php[@]}"
+    g add -- "${php[@]}"
+  else
+    echo "⚠️  找不到 vendor/bin/pint 或 cs-standards，PHP 這次沒自動排版（請先 composer install）"
+  fi
+fi
+
+if [ ${#js[@]} -gt 0 ] && ls eslint.config.* >/dev/null 2>&1; then
+  if [ -x node_modules/.bin/eslint ] && [ -x node_modules/.bin/oxlint ]; then
+    # 導入時記下的舊錯誤（eslint-suppressions.json／oxlint-suppressions.json）：--prune-suppressions 把這次修掉的自動從基準扣掉
+    ox_prune=() es_prune=()
+    [ -f oxlint-suppressions.json ] && ox_prune=(--prune-suppressions)
+    [ -f eslint-suppressions.json ] && es_prune=(--prune-suppressions)
+    printf '%s\0' "${js[@]}" | node node_modules/cs-standards/bin/lintable.mjs \
+      | xargs -0 -r node_modules/.bin/oxlint -c node_modules/cs-standards/oxlintrc.json --fix "${ox_prune[@]}" \
+      || echo "⚠️  上面是 oxlint 修不掉的錯誤：commit 照過，但 push 時會擋，請先改好"
+    node_modules/.bin/eslint --fix "${es_prune[@]}" --no-warn-ignored -- "${js[@]}" \
+      || echo "⚠️  上面是 eslint 修不掉的錯誤：commit 照過，但 push 時會擋，請先改好"
+    for f in oxlint-suppressions.json eslint-suppressions.json; do [ -f "$f" ] && g add -- "$f"; done
+    g add -- "${js[@]}"
+  else
+    echo "⚠️  找不到 node_modules/.bin/eslint 或 oxlint，這次沒自動排版（請先 yarn）"
+  fi
+fi
+exit 0

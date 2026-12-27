@@ -5,29 +5,29 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Development Commands
 
 ### Setup and Installation
-- **Install dependencies**: `yarn` (requires Node.js 22.x and Yarn 1.22.22)
+- **Install dependencies**: `npm install` (requires Node.js 22.x)
 - **Environment setup**: Copy `.env.example` to `.env` and set `SECRET_KEY_BASE` using `openssl rand -hex 64`
 - **機密不可進 dist（cs-standards astro-env-guard，`astro.config.ts` 的 `envGuard()`）**：`import.meta.env` 只准讀 `PUBLIC_` 開頭與 Astro 內建欄位（C1）；機密在 `env.schema` 宣告 `access: 'secret'`、用 `import { X } from 'astro:env/server'` 讀（被 Vue island import 的檔案要包在 `import.meta.env.SSR` 分支裡動態 import，見 `src/api/index.ts`）。建置前要有 `.env`、建完用真值掃 dist（C2／C4）；`APP_ENV` 不是 `local` 時缺 `SECRET_KEY_BASE` 或用開發金鑰就拒絕啟動（C3）。例外只能寫進 `security/env-allowlist.json`
-- **Cookie session**：`src/lib/cookie-session` 是 astro-cookie-session 1.3.0 內化版（npm 版的動態 `import.meta.env[...]` 會把整包環境變數打包進 dist），相容測試 `yarn test`
+- **Cookie session**：`src/lib/cookie-session` 是 astro-cookie-session 1.3.0 內化版（npm 版的動態 `import.meta.env[...]` 會把整包環境變數打包進 dist），相容測試 `npm run test`
 
 ### Development Server
-- **Development**: `yarn dev` or `npm run dev`
-- **Staging mode**: `yarn dev --mode staging`
-- **Production mode**: `yarn dev --mode production`
+- **Development**: `npm run dev` or `npm run dev`
+- **Staging mode**: `npm run dev -- --mode staging`
+- **Production mode**: `npm run dev -- --mode production`
 
 ### Build and Preview
-- **Build**: `yarn build` or `npm run build` (includes Astro type checking)
-- **Staging build**: `yarn build --mode staging`
-- **Production build**: `yarn build --mode production`
-- **Preview**: `yarn preview` or `npm run preview`
+- **Build**: `npm run build` or `npm run build` (includes Astro type checking)
+- **Staging build**: `npm run build -- --mode staging`
+- **Production build**: `npm run build -- --mode production`
+- **Preview**: `npm run preview` or `npm run preview`
 
 ### Code Quality
-- **Lint**: `yarn lint` or `npm run lint`
-- **Lint with auto-fix**: `yarn lint --fix`
+- **Lint**: `npm run lint` or `npm run lint`
+- **Lint with auto-fix**: `npm run lint -- --fix`
 
 ### Storybook
-- **Development**: `yarn storybook` or `npm run storybook` (runs on port 6006)
-- **Build**: `yarn build-storybook` or `npm run build-storybook`
+- **Development**: `npm run storybook` (runs on port 6006)
+- **Build**: `npm run build-storybook` or `npm run build-storybook`
 
 ## Architecture Overview
 

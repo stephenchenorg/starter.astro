@@ -11,11 +11,7 @@
 
 ## 安裝(初始化)
 
-『如果沒安裝 yarn 』專案依賴 Node.js 22.x 版本和 Yarn 1.22.22 版本，如果沒有的話使用以下指令安裝 Yarn：
-
-```bash
-npm install -g yarn
-```
+專案依賴 Node.js 22.x 版本，套件管理用 npm（Node.js 內建，不用另外裝）。
 
 複製 `.env.example` 為 `.env` 並設定環境變數：
 
@@ -27,8 +23,8 @@ cp .env.example .env
 安裝依賴：
 
 ```bash
-yarn
-yarn dev
+npm install
+npm run dev
 ```
 
 需要設定 `SECRET_KEY_BASE` 環境變數，是 Astro Cookie Session 要使用的加密金鑰，可以使用以下指令生成：
@@ -73,50 +69,50 @@ API_BASE_URL="http://10.0.0.2:8002"                # 選填，內網位址，實
 模擬 Staging 環境指令：
 
 ```bash
-yarn dev --mode staging
+npm run dev -- --mode staging
 ```
 
 模擬 Production 環境指令：
 
 ```bash
-yarn dev --mode production
+npm run dev -- --mode production
 ```
 
 ## 程式碼檢查（Linting）
 
 ```bash
-yarn lint
+npm run lint
 ```
 
 自動修正程式碼檢查問題：
 
 ```bash
-yarn lint --fix
+npm run lint -- --fix
 ```
 
 ## Git hook（push 前檢查）
 
-前端規則（oxlint 抓寫錯的程式＋ESLint airbnb 風格）與 git hook 都來自公司共用套件 **cs-standards**（唯一一份，專案內只有 `eslint.config.ts` 寫不檢查的檔、不放 `scripts/hooks/`）。`yarn install`（`package.json` 的 `postinstall`）時會自動把 hook 裝進 `.git/hooks`。
+前端規則（oxlint 抓寫錯的程式＋ESLint airbnb 風格）與 git hook 都來自公司共用套件 **cs-standards**（唯一一份，專案內只有 `eslint.config.ts` 寫不檢查的檔、不放 `scripts/hooks/`）。`npm install`（`package.json` 的 `postinstall`）時會自動把 hook 裝進 `.git/hooks`。
 
 * **commit 時：** 只把這次改到的檔自動修正（oxlint --fix／eslint --fix）並加回 commit。
 * **push 時先查規範版本：** cs-standards 不是最新就自動升級、自動建立 1～2 個 commit，請再 `git push` 一次。
 * **沒先 pull 不能 push：遠端有你本機沒有的 commit 就擋。** 看的是你要 push 的那個遠端分支（push `dev` 看遠端 `dev`、push `main` 看遠端 `main`）；被擋就先 `git pull` 再 push。第一次 push 新分支、刪除遠端分支不檢查。
 * **字型授權檢查：** 發現疑似付費字型只警告、不擋 push（CI 才會擋）。
 * **全專案格式檢查：** Pint／ESLint 沒過就擋 push。
-* **沒生效時手動裝一次：** `yarn` 後執行 `bash node_modules/cs-standards/install.sh`
+* **沒生效時手動裝一次：** `npm install` 後執行 `bash node_modules/cs-standards/install.sh`
 
 ## 部署
 
 Staging 環境編譯指令：
 
 ```bash
-yarn build --mode staging
+npm run build -- --mode staging
 ```
 
 Production 環境編譯指令：
 
 ```bash
-yarn build --mode production
+npm run build -- --mode production
 ```
 
 ## SEO 與爬蟲控制
@@ -127,11 +123,11 @@ yarn build --mode production
 
 | 指令 | MODE | DEV | 說明 |
 |------|------|-----|------|
-| `yarn dev` | development | true | 本地開發 |
-| `yarn build --mode staging` | staging | false | 測試環境部署 |
-| `yarn build --mode production` | production | false | 正式環境部署 |
+| `npm run dev` | development | true | 本地開發 |
+| `npm run build -- --mode staging` | staging | false | 測試環境部署 |
+| `npm run build -- --mode production` | production | false | 正式環境部署 |
 
-**重要**：`DEV` 只在 `yarn dev` 時為 `true`，部署後永遠是 `false`。因此使用 `MODE === 'production'` 來判斷是否為正式環境。
+**重要**：`DEV` 只在 `npm run dev` 時為 `true`，部署後永遠是 `false`。因此使用 `MODE === 'production'` 來判斷是否為正式環境。
 
 ### 非 Production 環境保護
 

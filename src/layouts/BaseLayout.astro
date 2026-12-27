@@ -41,8 +41,8 @@ const { fbPixelId } = siteConfig;
  * 環境判斷：只有 production 才輸出 SEO/OG/Analytics
  *
  * 使用 MODE 而非 DEV 的原因：
- * - DEV 只在 `yarn dev` 時為 true
- * - `yarn build --mode staging` 時 DEV 為 false，但 MODE 為 'staging'
+ * - DEV 只在 `npm run dev` 時為 true
+ * - `npm run build -- --mode staging` 時 DEV 為 false，但 MODE 為 'staging'
  * - 這樣可以確保 staging 環境也不會被爬蟲索引
  */
 const isProduction = import.meta.env.MODE === 'production';

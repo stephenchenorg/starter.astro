@@ -1,6 +1,6 @@
 /**
  * 非 production 環境回傳 Disallow，阻擋爬蟲索引
- * 使用 MODE 而非 DEV（DEV 只在 yarn dev 有效）
+ * 使用 MODE 而非 DEV（DEV 只在 npm run dev 有效）
  */
 // Astro endpoint 規定必須是具名匯出 GET，無法改 default
 // eslint-disable-next-line import-x/prefer-default-export

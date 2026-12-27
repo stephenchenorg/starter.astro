@@ -1,6 +1,6 @@
 // 驗證 src/lib/cookie-session（自 astro-cookie-session 1.3.0 內化、拿掉 crypto-js）與舊套件的 cookie 完全相容。
 // fixtures.json 是在移除舊套件前，用 astro-cookie-session@1.3.0 的 save() 與 crypto-js@4.2.0 產生的。
-// 執行：yarn test（node --test，透過 Vite 載入 TypeScript 原始碼）
+// 執行：npm run test（node --test，透過 Vite 載入 TypeScript 原始碼）
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
