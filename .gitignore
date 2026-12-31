@@ -22,9 +22,6 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# claude files
-.claude/settings.local.json
-
 # Local Codex and Superpowers files
 AGENTS.md
 AGENTS.override.md
